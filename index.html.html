@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ground Turkey & Sweet Potato Skillet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rust:    #C4612A;
+    --amber:   #E8A445;
+    --cream:   #FAF6EF;
+    --bark:    #2E1F0E;
+    --sage:    #6B7C5C;
+    --smoke:   #F0EAE0;
+    --mid:     #8A7060;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--bark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--bark);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(196,97,42,0.35) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 100%, rgba(232,164,69,0.2) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 680px;
+    margin: 0 auto 16px;
+  }
+  .hero-desc {
+    color: rgba(255,255,255,0.62);
+    font-size: 15px;
+    max-width: 460px;
+    margin: 0 auto 32px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .meta-chip .label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .meta-chip .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--amber);
+  }
+
+  /* SERVINGS CONTROL */
+  .servings-bar {
+    background: var(--smoke);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .servings-bar label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+  .servings-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--rust);
+    background: transparent;
+    color: var(--rust);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    line-height: 1;
+  }
+  .servings-btn:hover { background: var(--rust); color: #fff; }
+  #servings-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--bark);
+    min-width: 28px;
+    text-align: center;
+  }
+
+  /* MAIN LAYOUT */
+  .layout {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 640px) {
+    .layout { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* SECTION HEADERS */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--bark);
+  }
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: rgba(0,0,0,0.1);
+  }
+
+  /* INGREDIENTS */
+  .ingredient-list { list-style: none; }
+  .ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-size: 14.5px;
+    gap: 12px;
+  }
+  .ingredient-list li:last-child { border-bottom: none; }
+  .ing-name { color: var(--bark); }
+  .ing-amount {
+    font-weight: 500;
+    color: var(--rust);
+    white-space: nowrap;
+    font-size: 13.5px;
+  }
+  .ing-note {
+    font-size: 11.5px;
+    color: var(--mid);
+    font-style: italic;
+    display: block;
+    margin-top: 1px;
+  }
+
+  /* STEPS */
+  .steps-col { grid-column: 1 / -1; }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 0 16px;
+    margin-bottom: 24px;
+    align-items: start;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amber);
+    line-height: 1;
+    padding-top: 2px;
+    text-align: center;
+  }
+  .step-body {}
+  .step-title {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--bark);
+    margin-bottom: 4px;
+  }
+  .step-text {
+    font-size: 14px;
+    color: #4a3c2e;
+    line-height: 1.65;
+  }
+
+  /* TIPS BOX */
+  .tips-box {
+    grid-column: 1 / -1;
+    background: #fff;
+    border-left: 3px solid var(--rust);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .tips-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+  .tips-box ul { list-style: none; }
+  .tips-box li {
+    font-size: 13.5px;
+    color: #4a3c2e;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .tips-box li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+  }
+
+  /* SAUCINESS CALLOUT */
+  .callout {
+    grid-column: 1 / -1;
+    background: var(--smoke);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: -12px;
+  }
+  .callout-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .callout h4 {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--bark);
+    margin-bottom: 4px;
+  }
+  .callout p { font-size: 13px; color: var(--mid); line-height: 1.55; }
+
+  /* 9-SERVING MODS BADGE */
+  .mod-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--rust);
+    color: #fff;
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .mod-badge.visible { opacity: 1; }
+  .mod-note {
+    display: none;
+    font-size: 12px;
+    color: var(--rust);
+    font-style: italic;
+    margin-top: 3px;
+  }
+  .mod-note.visible { display: block; }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: var(--mid);
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Healthy Meal Prep · Southwest</p>
+  <h1>Ground Turkey &<br>Sweet Potato Skillet</h1>
+  <p class="hero-desc">A hearty one-pan batch cook that's easy to make on Sunday and reheats beautifully all week.</p>
+  <div class="hero-meta">
+    <div class="meta-chip"><span class="label">Prep</span><span class="value">15 min</span></div>
+    <div class="meta-chip"><span class="label">Cook</span><span class="value">30 min</span></div>
+    <div class="meta-chip"><span class="label">Protein</span><span class="value">Turkey</span></div>
+    <div class="meta-chip"><span class="label">Diet</span><span class="value">Low-fat</span></div>
+  </div>
+</div>
+
+<div class="servings-bar">
+  <label>Servings</label>
+  <button class="servings-btn" id="btn-down">−</button>
+  <span id="servings-display">6</span>
+  <button class="servings-btn" id="btn-up">+</button>
+</div>
+
+<div class="layout">
+
+  <!-- INGREDIENTS -->
+  <div class="ingredients-col">
+    <div class="section-head">
+      <h2>Ingredients</h2>
+      <div class="rule"></div>
+    </div>
+    <ul class="ingredient-list" id="ing-list">
+      <!-- populated by JS -->
+    </ul>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps-col-right">
+    <div class="section-head">
+      <h2>Method</h2>
+      <div class="rule"></div>
+    </div>
+    <div id="steps-list"></div>
+  </div>
+
+  <!-- SAUCINESS CALLOUT -->
+  <div class="callout">
+    <span class="callout-icon">💡</span>
+    <div>
+      <h4>Avoiding a dry skillet</h4>
+      <p>Ground turkey is very lean and sweet potatoes absorb a lot of liquid. For best results: use crushed tomatoes instead of diced, bump the beef broth to ½–¾ cup and add more if it looks dry before the sweet potatoes are fully tender, and stir in a tablespoon of tomato paste with the spices. Don't overcook the turkey — stop as soon as it's no longer pink.</p>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-box">
+    <h3>Notes & Variations</h3>
+    <ul>
+      <li>Stores well in the fridge for 4–5 days. Freeze individual portions for up to 3 months.</li>
+      <li>Serve over rice one night, in tortillas the next, or with a fried egg on top for a breakfast bowl.</li>
+      <li>Top with sliced avocado, a squeeze of lime, or fresh cilantro.</li>
+      <li>A squeeze of lime juice at the end brightens everything up considerably — don't skip it.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>Ground Turkey & Sweet Potato Skillet · Batch-cook recipe · 6–12 servings</footer>
+
+<script>
+  const BASE = 6;
+  let servings = 6;
+
+  const ingredients = [
+    { name: "Lean ground turkey",            amount: 2,    unit: "lb" },
+    { name: "Large sweet potatoes, diced small", amount: 2, unit: "" },
+    { name: "Black beans, drained & rinsed", amount: 1,    unit: "15oz can" },
+    { name: "Fire-roasted diced tomatoes",   amount: 1,    unit: "15oz can" },
+    { name: "Medium yellow onion, diced",    amount: 1,    unit: "" },
+    { name: "Garlic cloves, minced",         amount: 3,    unit: "cloves" },
+    { name: "Red bell pepper, diced",        amount: 1,    unit: "" },
+    { name: "Chili powder",                  amount: 2,    unit: "tsp" },
+    { name: "Ground cumin",                  amount: 1,    unit: "tsp" },
+    { name: "Smoked paprika",                amount: 0.5,  unit: "tsp" },
+    { name: "Garlic powder",                 amount: 0.5,  unit: "tsp" },
+    { name: "Salt",                          amount: 1,    unit: "tsp" },
+    { name: "Olive oil",                     amount: 2,    unit: "tbsp" },
+    {
+      name: "Beef broth",
+      amount: 0.25,
+      unit: "cup",
+      mod9: "1 cup",
+      modNote: "Increased to 1 cup at this serving size for extra sauciness."
+    },
+    {
+      name: "Brown sugar",
+      amount: null,
+      unit: "",
+      mod9: "1 tbsp",
+      modNote: "Added at 9+ servings — stir in with spices."
+    },
+    {
+      name: "Worcestershire sauce",
+      amount: null,
+      unit: "",
+      mod9: "1 tsp",
+      modNote: "Added at 9+ servings — stir in with spices."
+    },
+    {
+      name: "Nutmeg",
+      amount: null,
+      unit: "",
+      mod9: "small pinch",
+      modNote: "Added at 9+ servings — stir in with spices."
+    },
+  ];
+
+  const steps = [
+    {
+      title: "Cook the sweet potatoes",
+      text: "Heat the olive oil in a large skillet over medium-high heat. Add the sweet potatoes and cook, stirring occasionally, until just starting to soften and brown at the edges, about 7–8 minutes. Push to the side of the pan."
+    },
+    {
+      title: "Sauté aromatics",
+      text: "Add the onion, bell pepper, and garlic to the pan. Cook until softened, about 3–4 minutes."
+    },
+    {
+      title: "Brown the turkey",
+      text: "Add the ground turkey and break it apart with a spatula. Cook until no longer pink, about 6–7 minutes. Stop as soon as it's cooked through — over-cooking dries it out."
+    },
+    {
+      title: "Season & simmer",
+      text: (s) => {
+        const base = "Stir in the chili powder, cumin, smoked paprika, garlic powder, and salt.";
+        const extras9 = s >= 9 ? " Also add the brown sugar, Worcestershire sauce, and a small pinch of nutmeg." : "";
+        const broth = s >= 9
+          ? " Add the fire-roasted tomatoes, black beans, and 1 cup of beef broth."
+          : " Add the fire-roasted tomatoes, black beans, and beef broth.";
+        return base + extras9 + broth + " Stir well, reduce heat to medium-low, and simmer uncovered until sweet potatoes are fully tender and liquid has reduced, about 8–10 minutes. Add a splash more broth if it looks dry.";
+      }
+    },
+    {
+      title: "Taste and serve",
+      text: "Taste and adjust salt or spice level. Finish with a squeeze of lime juice if desired. Serve as-is or over rice."
+    }
+  ];
+
+  function fmt(val) {
+    if (val === null) return null;
+    const n = val * (servings / BASE);
+    if (n === Math.floor(n)) return n.toString();
+    // nice fractions
+    const fracs = [[0.25,'¼'],[0.333,'⅓'],[0.5,'½'],[0.667,'⅔'],[0.75,'¾']];
+    const whole = Math.floor(n);
+    const rem = n - whole;
+    for (const [v, f] of fracs) {
+      if (Math.abs(rem - v) < 0.05) return (whole > 0 ? whole + ' ' : '') + f;
+    }
+    return parseFloat(n.toFixed(1)).toString();
+  }
+
+  function render() {
+    // Ingredients
+    const list = document.getElementById('ing-list');
+    list.innerHTML = '';
+    for (const ing of ingredients) {
+      const is9mod = ing.mod9 && servings >= 9;
+      const isHidden = ing.amount === null && !is9mod;
+      if (isHidden) continue; // hide base-zero items unless 9+
+
+      const li = document.createElement('li');
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'ing-name';
+      nameSpan.textContent = ing.name;
+
+      if (ing.modNote && servings >= 9) {
+        const note = document.createElement('span');
+        note.className = 'ing-note';
+        note.textContent = ing.modNote;
+        nameSpan.appendChild(note);
+      }
+
+      const amtSpan = document.createElement('span');
+      amtSpan.className = 'ing-amount';
+
+      if (is9mod && ing.mod9) {
+        // special override
+        if (ing.amount !== null) {
+          // broth: use mod9 string directly
+          amtSpan.textContent = ing.mod9 + (ing.unit && !ing.mod9.includes(ing.unit) && !['cup','tbsp','tsp'].some(u => ing.mod9.includes(u)) ? ' ' + ing.unit : '');
+        } else {
+          amtSpan.textContent = ing.mod9;
+        }
+        const badge = document.createElement('span');
+        badge.className = 'mod-badge visible';
+        badge.textContent = '9 srv';
+        amtSpan.appendChild(badge);
+      } else if (ing.amount !== null) {
+        amtSpan.textContent = fmt(ing.amount) + (ing.unit ? ' ' + ing.unit : '');
+      }
+
+      li.appendChild(nameSpan);
+      li.appendChild(amtSpan);
+      list.appendChild(li);
+    }
+
+    // Steps
+    const stepsCont = document.getElementById('steps-list');
+    stepsCont.innerHTML = '';
+    steps.forEach((s, i) => {
+      const text = typeof s.text === 'function' ? s.text(servings) : s.text;
+      const div = document.createElement('div');
+      div.className = 'step';
+      div.innerHTML = `
+        <div class="step-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="step-body">
+          <div class="step-title">${s.title}</div>
+          <div class="step-text">${text}</div>
+        </div>
+      `;
+      stepsCont.appendChild(div);
+    });
+
+    document.getElementById('servings-display').textContent = servings;
+  }
+
+  document.getElementById('btn-up').addEventListener('click', () => {
+    if (servings < 18) { servings++; render(); }
+  });
+  document.getElementById('btn-down').addEventListener('click', () => {
+    if (servings > 2) { servings--; render(); }
+  });
+
+  render();
+</script>
+</body>
+</html>
